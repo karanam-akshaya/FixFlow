@@ -1,40 +1,49 @@
-# 🚀 FixFlow – AI-Powered Complaint Management System
+# 🚀 FixFlow – Complaint Management System
 
-FixFlow is an AI-powered complaint management platform designed to simplify and improve the way organizations handle customer complaints.
+**FixFlow** is a full-stack complaint management platform designed to simplify communication between organizations and their clients.
 
-It provides separate portals for organizations and clients, allowing organizations to manage complaints efficiently while clients can easily register and track their complaints.
+The platform provides separate portals for organizations and clients, allowing organizations to receive, manage, and track complaints while clients can register with an organization and submit complaints easily.
 
-## 🌟 Key Features
+## 🌟 Features
 
 ### 🏢 Organization Portal
+
 - Organization registration and login.
-- Unique Organization ID generation.
+- Automatic generation of a unique Organization ID.
 - Share Organization ID with clients.
-- View and manage all submitted complaints.
-- Access complaint details, including client information.
-- Manage complaint status.
+- View all complaints submitted to the organization.
+- Access client information, including name and email.
+- View complaint category and current status.
+- Read complete complaint descriptions when needed.
+- Manage complaint statuses.
 
 ### 👤 Client Portal
-- Client self-registration using Organization ID.
-- Secure client login.
+
+- Client self-registration using an Organization ID.
+- Client login.
 - Submit complaints to registered organizations.
+- Provide complaint details and select a category.
 - View submitted complaints and their status.
 
-### 🤖 AI-Powered Complaint Analysis
-- AI-assisted complaint analysis.
-- Analyze complaint descriptions.
-- Generate useful insights to help organizations understand complaints.
+### 📋 Complaint Management
 
-## 🛠️ Tech Stack
+- Centralized complaint management.
+- Organization-specific complaint handling.
+- Complaint categorization.
+- Complaint status tracking.
+- Separate organization and client experiences.
+
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | React.js | Frontend development |
-| CSS | UI styling |
+| JavaScript | Frontend functionality |
+| CSS | UI design and styling |
 | Java | Backend development |
 | Spring Boot | REST API development |
-| MySQL | Database |
-| AI Integration | Complaint analysis |
+| MySQL | Database management |
+| Maven | Backend dependency management |
 
 ## 📂 Project Structure
 
@@ -42,18 +51,29 @@ It provides separate portals for organizations and clients, allowing organizatio
 FixFlow/
 │
 ├── frontend/
-│   ├── src/
 │   ├── public/
-│   └── package.json
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── assets/
+│   │   └── ...
+│   ├── package.json
+│   └── ...
 │
 ├── backend/
 │   ├── src/
-│   └── pom.xml
+│   │   └── main/
+│   │       ├── java/
+│   │       └── resources/
+│   ├── pom.xml
+│   └── ...
 │
 └── README.md
 ```
 
 ## ⚙️ Installation and Setup
+
+Follow these steps to run FixFlow locally.
 
 ### 1. Clone the Repository
 
@@ -61,45 +81,99 @@ FixFlow/
 git clone https://github.com/karanam-akshaya/FixFlow.git
 ```
 
-### 2. Frontend Setup
+Navigate into the project:
 
 ```bash
-cd FixFlow/frontend
+cd FixFlow
+```
+
+### 2. Frontend Setup
+
+Navigate to the frontend folder:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-### 3. Backend Setup
-
-Open the backend folder in your IDE and run the Spring Boot application.
-
-Make sure Java, Maven and MySQL are installed and configured.
-
-### 4. Database Configuration
-
-Configure your MySQL database credentials in the backend application configuration.
-
-Never expose database passwords or API keys in the repository.
-
-### 5. Access the Application
-
-Open the frontend URL displayed by Vite, usually:
+The frontend will generally be available at:
 
 ```text
 http://localhost:5173
 ```
 
-## 🎯 Project Objective
+### 3. Backend Setup
 
-The main objective of FixFlow is to make complaint management more organized, accessible and efficient through a centralized platform with AI-assisted complaint analysis.
+Open another terminal and navigate to the backend folder:
+
+```bash
+cd FixFlow/backend
+```
+
+Run the Spring Boot application using Maven:
+
+```bash
+mvn spring-boot:run
+```
+
+Alternatively, run the main Spring Boot application class from your IDE.
+
+### 4. Database Configuration
+
+- Install and start MySQL.
+- Create the database required by the application.
+- Configure your database URL, username, and password in the backend configuration.
+- Keep database credentials outside the public source code.
+
+## 🔄 Application Workflow
+
+**Organization Workflow**
+
+1. Register an organization.
+2. Log in to the organization portal.
+3. Receive a unique Organization ID.
+4. Share the Organization ID with clients.
+5. View complaints submitted by clients.
+6. Read complaint descriptions and manage complaint statuses.
+
+**Client Workflow**
+
+1. Register using an Organization ID.
+2. Log in to the client portal.
+3. Submit a complaint.
+4. View submitted complaints.
+5. Track complaint status.
 
 ## 🔮 Future Enhancements
 
-- Advanced AI-powered complaint classification.
-- Automated complaint priority detection.
-- Complaint analytics dashboard.
-- Email notifications.
+The following features are planned for future development:
+
+- AI-powered complaint analysis.
+- Automatic complaint categorization.
+- AI-based complaint priority detection.
+- AI-generated complaint response suggestions.
+- Email notifications for complaint updates.
+- Advanced complaint analytics dashboard.
 - Organization performance reports.
+
+*Note: AI integration is a planned enhancement and is not currently implemented.*
+
+## 🎯 Project Objective
+
+The objective of FixFlow is to provide an organized and efficient complaint management solution that improves communication between organizations and their clients.
+
+By bringing complaint submission, tracking, and management into a single platform, FixFlow aims to make the complaint-handling process more transparent and convenient.
 
 ## 👩‍💻 Developer
 
@@ -107,10 +181,15 @@ The main objective of FixFlow is to make complaint management more organized, ac
 
 B.Tech – Computer Science and Engineering
 
-## 📌 Project Status
+## 📌 Project Information
 
-Developed as a full-stack academic and portfolio project.
+- **Project Name:** FixFlow
+- **Project Type:** Full-Stack Web Application
+- **Frontend:** React.js
+- **Backend:** Java Spring Boot
+- **Database:** MySQL
+- **AI Integration:** Planned
 
 ---
 
-⭐ If you find this project interesting, feel free to explore its features.
+⭐ **FixFlow – Making Complaint Management Simpler and More Organized.**
