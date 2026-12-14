@@ -1,4 +1,3 @@
-
 import { Fragment, useState, useEffect, useMemo } from "react";
 
 const API_URL = "http://localhost:8080/api";
@@ -21,6 +20,11 @@ export default function OrganizationPortal() {
 
     const [expandedComplaintId, setExpandedComplaintId] = useState(null);
     const [updatingComplaintId, setUpdatingComplaintId] = useState(null);
+
+    // AI complaint report state
+    const [aiReport, setAiReport] = useState(null);
+    const [aiLoading, setAiLoading] = useState(false);
+    const [aiError, setAiError] = useState("");
 
     // Register and login
     const handleSubmit = async (event) => {
@@ -112,6 +116,35 @@ export default function OrganizationPortal() {
 
         fetchComplaints();
     }, [organization]);
+
+    // Generate an AI report for this organization's complaints
+    const generateAIReport = async () => {
+        if (!organization?.id) return;
+
+        try {
+            setAiLoading(true);
+            setAiError("");
+            setAiReport(null);
+
+            const response = await fetch(
+                `${API_URL}/ai/organization/${organization.id}/report`
+            );
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error || data.message || "Unable to generate AI report."
+                );
+            }
+
+            setAiReport(data);
+        } catch (err) {
+            setAiError(err.message || "Unable to connect to the AI service.");
+        } finally {
+            setAiLoading(false);
+        }
+    };
 
     // Update complaint status
     const handleStatusUpdate = async (complaint) => {
@@ -207,6 +240,8 @@ export default function OrganizationPortal() {
         localStorage.removeItem("fixflowOrganization");
         setOrganization(null);
         setComplaints([]);
+        setAiReport(null);
+        setAiError("");
         setMode("login");
         setError("");
         setExpandedComplaintId(null);
@@ -317,6 +352,98 @@ export default function OrganizationPortal() {
                         <span>Resolved</span>
                         <h2>{resolved}</h2>
                     </div>
+                </section>
+
+                <section className="frequent-section">
+                    <h2>AI Complaint Intelligence</h2>
+                    <p>
+                        Find similar complaints, group common issues, and understand
+                        their severity and priority with Gemini AI.
+                    </p>
+
+                    <button
+                        type="button"
+                        className="primary-button"
+                        onClick={generateAIReport}
+                        disabled={aiLoading || complaints.length === 0}
+                    >
+                        {aiLoading ? "Analyzing Complaints..." : "Generate AI Report"}
+                    </button>
+
+                    {complaints.length === 0 && (
+                        <p className="empty-state">
+                            Submit complaints before generating an AI report.
+                        </p>
+                    )}
+
+                    {aiError && (
+                        <div className="error-message" style={{ marginTop: "15px" }}>
+                            {aiError}
+                        </div>
+                    )}
+
+                    {aiLoading && (
+                        <p style={{ marginTop: "15px" }}>
+                            Gemini is analyzing your organization's complaints. Please wait...
+                        </p>
+                    )}
+
+                    {aiReport?.message && (
+                        <div className="empty-state" style={{ marginTop: "15px" }}>
+                            {aiReport.message}
+                        </div>
+                    )}
+
+                    {Array.isArray(aiReport?.groups) && aiReport.groups.length > 0 && (
+                        <div style={{ marginTop: "24px" }}>
+                            <h3>
+                                Identified Issue Groups: {aiReport.groups.length}
+                            </h3>
+
+                            <div className="frequent-grid" style={{ marginTop: "15px" }}>
+                                {aiReport.groups.map((group, index) => (
+                                    <div
+                                        className="frequent-card"
+                                        key={`${group.groupTitle || "group"}-${index}`}
+                                        style={{
+                                            textAlign: "left",
+                                            minWidth: "260px",
+                                            flex: "1 1 300px",
+                                            padding: "20px",
+                                        }}
+                                    >
+                                        <h3>{group.groupTitle || `Issue Group ${index + 1}`}</h3>
+
+                                        <p>
+                                            <strong>Complaint IDs:</strong>{" "}
+                                            {Array.isArray(group.complaintIds)
+                                                ? group.complaintIds.join(", ")
+                                                : "Not provided"}
+                                        </p>
+
+                                        <p><strong>Combined Summary</strong></p>
+                                        <p>{group.summary || "No summary available."}</p>
+
+                                        <div style={{ marginTop: "16px" }}>
+                                            <p>
+                                                <strong>Severity: </strong>
+                                                {group.severity || "Not classified"}
+                                            </p>
+                                            <small>{group.severityReason || ""}</small>
+                                        </div>
+
+                                        <div style={{ marginTop: "12px" }}>
+                                            <p>
+                                                <strong>Priority: </strong>
+                                                {group.priority || "Not classified"}
+                                            </p>
+                                            <small>{group.priorityReason || ""}</small>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </section>
 
                 <section className="frequent-section">
